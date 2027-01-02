@@ -179,7 +179,8 @@ export default async function setup_and_install_wa_modules(config={},format){
      ?
      `${config.path}/main.js`
      :
-     null);
+     null
+     );
 
      var startupSpawnerArgs = (config?.startUpArgs) ? (config?.startUpArgs) : mainFilePath ? [ mainFilePath?.trim() ] : null;
 
@@ -195,8 +196,19 @@ export default async function setup_and_install_wa_modules(config={},format){
       panicCode: 1
     }
   };
-
-    console.log(config);
+var packageManagerInstall;
+    if(config?.pre_installer_packageManager?.required === true){
+      packageManagerInstall = String(config?.pre_installer_packageManager?.manager+config?.pre_installer_packageManager?.versionTagSeparator+config?.pre_installer_packageManager?.version);
+      
+      var installPackageMenagerSpawn = await spawn(String(installer?.trim()),[
+        (String(config?.pre_installer_packageManager?.getter?.trim())
+        ||
+         
+  (installer?.trim()?.toLowerCase() === 'npm' 
+         ? 'install' : 'add')),
+        
+      ])
+    };
 
   }catch(e){
     return {
