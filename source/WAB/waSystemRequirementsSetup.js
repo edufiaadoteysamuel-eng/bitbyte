@@ -183,10 +183,6 @@ export default async function setup_and_install_wa_modules(config={},format){
 
      var startupSpawnerArgs = (config?.startUpArgs) ? (config?.startUpArgs) : mainFilePath ? [ mainFilePath?.trim() ] : null;
 
-return {
-  ok:'pending, to be updated in the future'
-}
-
     
       if(
     !startupSpawnerArgs
@@ -195,9 +191,12 @@ return {
   ){
     return {
       ok:false,
-      reason: `The selected bot temporarily has no way to startup in configuration file, please wait for an update or select a new Whatsapp bot`
+      reason: `The selected bot temporarily has no way to startup in configuration file, please wait for an update or select a new Whatsapp bot`,
+      panicCode: 1
     }
-  }
+  };
+
+    console.log(config);
 
   }catch(e){
     return {
